@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 120" role="img" aria-label="MicroDeck lockup">
+  <g transform="translate(16,20)">
+    <rect x="0" y="0" width="36" height="36" rx="10" fill="#BAB1FF"/>
+    <rect x="44" y="0" width="36" height="36" rx="10" fill="#BAB1FF"/>
+    <rect x="0" y="44" width="36" height="36" rx="10" fill="#BAB1FF"/>
+    <circle cx="62" cy="62" r="18" fill="#FAF9FF"/>
+  </g>
+  <text x="120" y="80" fill="#F1F1F5" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="56" font-weight="650" letter-spacing="-1.2">Micro<tspan fill="#BAB1FF">Deck</tspan></text>
+</svg>

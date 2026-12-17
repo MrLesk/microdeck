@@ -1,10 +1,70 @@
-# MicroDeck
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/lockup-light.svg">
+    <img src=".github/assets/lockup-light.svg" alt="MicroDeck" width="280">
+  </picture>
+</p>
 
-A local, MIT-licensed macOS editor for the Codex Micro. Configure the 13 keys, rotary dial and joystick, watch events, and run actions on your Mac. Built with TypeScript, React and Electron. This is a development preview, not a replacement for the firmware editor.
+<p align="center">
+  <strong>A local macOS visual editor for the Codex Micro.</strong><br>
+  Map the 13 keys, rotary dial, and joystick, watch live hardware events, and run actions on your Mac.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6D5CE7" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/platform-macOS-6D5CE7" alt="macOS">
+  <img src="https://img.shields.io/badge/built_with-TypeScript_%2B_React_%2B_Electron-6D5CE7" alt="TypeScript, React, Electron">
+  <a href="https://github.com/MrLesk/microdeck/stargazers"><img src="https://img.shields.io/github/stars/MrLesk/microdeck?color=6D5CE7&label=stars" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source type="image/webp" srcset=".github/assets/desktop.webp">
+    <source type="image/gif" srcset=".github/assets/desktop.gif">
+    <img src=".github/assets/desktop.gif" alt="MicroDeck desktop app editing keys on Layer 2, previewing actions in the live event log, enabling actions with live key selection, checking the joystick, adjusting Layer 3 rotary dial volume, and showing Layer 1 locked for Codex" width="100%">
+  </picture>
+</p>
+
+MicroDeck connects to your **Codex Micro** over USB or Bluetooth LE on macOS so you can assign ordered local actions to every key, dial turn, and joystick direction without flashing custom firmware.
+
+> [!NOTE]
+> MicroDeck is a local, MIT-licensed development preview, not a replacement for the firmware editor. It has no cloud account, no background installer, no arbitrary script runner, and no automatic firmware updates.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/how-it-works-light.png">
+    <img src=".github/assets/how-it-works-light.png" alt="MicroDeck four-step flow: 01 Plug in or pair via USB or BLE, 02 Map keys, dial, and joystick on Layers 2-4, 03 Test safely in Monitor only mode with Preview, 04 Run local Mac and smart-home actions" width="100%">
+  </picture>
+</p>
+
+---
+
+## What you get
+
+- <img src=".github/assets/features/pad.svg" width="20" height="20" alt=""> **Visual pad editor.** Click any of the 13 keys, rotary dial (turn left/right, press), or 4-way joystick (4 directions + center) to configure bindings.
+- <img src=".github/assets/features/layers.svg" width="20" height="20" alt=""> **Live hardware layers.** Connects over USB or Bluetooth LE and tracks your physical layer (1-4) with a green dot. Layer 1 stays locked for Codex.
+- <img src=".github/assets/features/covers.svg" width="20" height="20" alt=""> **Shelly shutters & Sonoff screens.** Send single commands or hold the joystick Up/Down to move selected covers together, with automatic Stop on return to center, layer switch, or disconnect.
+- <img src=".github/assets/features/http.svg" width="20" height="20" alt=""> **Local HTTP requests.** Run GET or POST webhooks (2.5s timeout, no redirects) inside any ordered action sequence.
+- <img src=".github/assets/features/audio.svg" width="20" height="20" alt=""> **macOS volume & local audio.** Step system volume by 5% with the rotary dial, mute audio, or play and stop local sound clips.
+- <img src=".github/assets/features/lights.svg" width="20" height="20" alt=""> **Live RGB key lights.** Drive Solid, Pulse, or Off colors on agent keys (`AG00`-`AG05`), including optional pulse colors for selected keys.
+- <img src=".github/assets/features/safety.svg" width="20" height="20" alt=""> **Safe by default.** Starts in **Monitor only** mode, previews steps without running them, pauses after saving or importing, and isolates hardware access from the React UI.
+- <img src=".github/assets/features/cli.svg" width="20" height="20" alt=""> **CLI tools & simulator.** Check transports, permissions, and live events with `list`, `probe`, `monitor`, and a hardware-free `demo`.
+
+<details>
+<summary>Preview Layer 3 rotary dial volume editor and live event log</summary>
+<br>
+<p align="center">
+  <img src=".github/assets/controls.webp" alt="MicroDeck Layer 3 showing the rotary dial mapped to System volume Up with Preview output in the event log" width="100%">
+</p>
+</details>
+
+---
 
 ## Try it
 
-Install Node.js 24 and Bun 1.4. From the repository root, run
+Requires Node.js 24+ and Bun 1.4+. From the repository root:
 
 ```sh
 bun install --frozen-lockfile
@@ -13,55 +73,86 @@ bun run demo
 bun run desktop
 ```
 
+The starter profile ships with three local selection toggles on Layer 2 (`Screen`, `Balcony`, `Window`) and volume/stop-audio dial actions on Layer 3. It has no network targets and never overwrites hardware mappings.
+
+---
+
 ## First mapping
 
-1. Connect the Micro by USB or Bluetooth. The first launch starts in **Monitor only**. The green dot indicates the actual hardware layer. Clicking a layer tab only changes the editor. Layer 1 is reserved for Codex.
-2. Switch the physical pad to layer 2, 3 or 4. Press a key and look for its ID in the event log. MicroDeck only sees controls that emit vendor events. Standard keyboard shortcuts and unassigned keys do not automatically emit them. Use Work Louder Input to configure the keyboard if needed. Other apps can still respond to the same physical key.
-3. Click one of the first six keys on the visual keyboard and choose **Press**. Add a **Toggle selection** action. Leave **This key** selected or choose another key by name. Enter a label and save. **Preview** lists steps without executing them. **Enable actions** lets physical input run the saved profile. Press the key twice to select and clear the target. Use **Run when** on another binding to require that selection.
-4. MicroDeck remembers **Enable actions** or **Pause actions** locally for the current profile. After a restart or reconnect it waits for fresh keyboard status before handling input. You can pause while offline to cancel automatic resume. Disconnects and layer changes clear selections and cancel queued actions. No shutter or projector is automatically selected. Saving or importing a profile pauses actions until you enable them again. Quit to stop monitoring.
+1. **Connect your Codex Micro** over USB or Bluetooth. First launch starts in **Monitor only** mode. The green dot shows the active hardware layer; clicking a layer tab only changes what you are editing. Layer 1 is reserved for Codex.
+2. **Switch the physical pad to Layer 2, 3, or 4.** Press a key and watch for its ID in the event log. MicroDeck only sees controls that send vendor events (standard shortcuts and unassigned keys do not send them automatically; use Work Louder Input to configure the pad if needed). Other apps can still react to the same physical key.
+3. **Create a toggle action.** Click one of the first six keys on the visual pad, select **Press**, and add **Toggle selection**. Keep **This key** selected (or pick another key by name), add a label, and save. Click **Preview** to list steps in the event log without running them. Click **Enable actions** to let physical presses run the saved profile. Press the key twice to select and clear it, and use **Run when** on another binding to require that selection.
+4. **Pause and resume safely.** MicroDeck remembers **Enable actions** or **Pause actions** locally for the current profile. After a restart or reconnect, it waits for fresh device status before handling input (you can pause while offline to cancel auto-resume). Disconnects and layer changes clear active selections and cancel queued actions. Saving or importing a profile pauses actions until you enable them again. Quit the app to stop monitoring.
 
-The starter profile contains three local toggles on layer 2 and volume/stop-audio dial actions on layer 3. It has no network targets. Hardware mappings are not overwritten. Editing a binding and removing all its actions clears it on save.
+Editing a binding and removing all of its actions clears that binding on save.
 
-## Actions and limitations
+---
 
-- Press and release, dial turns and click, four joystick directions and return to center. Each binding supports one selection condition and up to eight ordered actions. No hold or double-tap detection yet.
-- HTTP GET/POST and Shelly Gen 1 roller or Gen 2+ cover commands (channel 0). Requests time out after 2.5 seconds and do not follow redirects. An error stops that sequence. Use only trusted destinations. No built-in credential storage: **do not enter secrets**. URLs and bodies are plain text in the local profile and exports.
-- **Shelly shutter** sends a single command. For joystick control, add **Toggle selection** to a key, optionally enable its pulse color, then add **Move selected cover** to both Up and Down with the matching key and device. Multiple selected covers start together. Returning to center, moving sideways, switching layers, pausing or disconnecting sends a best-effort Stop only for shutters started by this controller. Changing selection during travel requires returning to center. Use independent travel limits and local controls: a failed connection, lost event or process crash can prevent Stop.
-- **Sonoff RF** is a full-travel projector target. Only Up and Down transmit. It reuses the Mac's existing Codex Action Bridge `screen.projector.up/down` settings from `actions.json` and the protected `projector-screen` entry in `secrets.json` under `~/Library/Application Support/Codex Action Bridge`. MicroDeck sends these requests directly, without running the old listener or exporting the device key. Allow Local Network access if prompted.
-- The firmware reports physical layer numbers starting at 1. Hardware dial labels on this keymap are reversed: physical clockwise reports ENC_CC. Each tick changes volume by five percentage points.
-- Play or stop a local sound, control macOS volume, or send an agent-key light (AG00–AG05). LED changes are live, not saved to firmware; other apps can override them. Audio is copied into the app's sounds folder. Profiles reference file names, so reselect sounds on a new Mac.
-- Profile: `~/Library/Application Support/MicroDeck/profile.json`. Exports include only saved bindings. Review imports before enabling. No cloud account, background installation, arbitrary scripts or automatic firmware updates.
+## Actions & safety notes
 
-## Package locally
+Each binding supports one optional `Run when` key condition and up to **8 ordered actions** across key press/release, dial turns/click, and joystick directions/center (no hold or double-tap detection yet).
 
-On macOS, quit MicroDeck and run `bun run package:mac` to build and install `/Applications/MicroDeck.app`. Previous builds are saved under `release/previous-*`. To retry installation without rebuilding, run `bun run install:mac`. The app is locally signed, not notarized for public distribution. Run `bun run smoke` to check the installed app with a temporary profile, shared hardware access and actions paused.
+| Action | What it does |
+| --- | --- |
+| **Toggle selection** | Selects or clears one of the first six keys (`AG00`-`AG05`), with an optional pulse light |
+| **Move selected cover** | Uses joystick Up/Down to drive all selected Shelly shutters or Sonoff RF projector together |
+| **Shelly shutter** | Sends a single Open, Close, or Stop command to a Shelly Gen 1 roller or Gen 2+ cover (channel 0) |
+| **HTTP request** | Sends a local GET or POST request (2.5s timeout, no redirects; an error stops the sequence) |
+| **System volume** | Changes macOS volume by 5% (`Up` / `Down`) or toggles `Mute` |
+| **Play / Stop sound** | Plays or stops local audio files copied into the app's sounds folder |
+| **Key light** | Sets live Solid, Pulse, or Off RGB color on `AG00`-`AG05` |
+
+**Important limitations:**
+
+- **No credential storage:** do not enter secrets. HTTP URLs and request bodies are stored as plain text in `~/Library/Application Support/MicroDeck/profile.json` and in exported files. Use only trusted destinations and review imports before enabling actions.
+- **Shelly shutters & joystick safety:** add **Toggle selection** to a key (optionally with a pulse color), then add **Move selected cover** to both Joystick Up and Down with the matching key and device. Multiple selected covers move together. Returning to center, moving sideways, switching layers, pausing, or disconnecting sends a best-effort Stop only for covers started by MicroDeck. Changing selection during travel requires returning to center. Always rely on independent hardware travel limits and wall switches: a dropped connection, lost event, or crash can prevent Stop.
+- **Sonoff RF projector:** full-travel target where only Up and Down transmit. It reuses your Mac's existing Codex Action Bridge `screen.projector.up/down` settings from `actions.json` and the protected `projector-screen` entry in `secrets.json` under `~/Library/Application Support/Codex Action Bridge` without running the old listener or exporting the key. Allow Local Network access if macOS prompts.
+- **Hardware quirks & live LEDs:** firmware numbers layers starting at 1. On this keymap, physical clockwise turns report `ENC_CC` (labels are reversed). Key light changes are live only (not written to firmware) and other apps can override them. Audio files are referenced by filename inside the app's sounds folder, so reselect clips on a new Mac.
+
+---
+
+## Package locally on macOS
+
+Quit MicroDeck, then build and install `/Applications/MicroDeck.app`:
+
+```sh
+bun run package:mac
+```
+
+Previous builds are backed up under `release/previous-*`. To reinstall without rebuilding, run `bun run install:mac`. Packaged builds are locally signed (not notarized for public distribution). Run `bun run smoke` to verify the installed app with a temporary profile, shared hardware access, and actions paused.
+
+---
 
 ## Command line
 
-The demo uses simulated events and runs without a keyboard. For live checks on macOS, pair the pad or plug in a data cable.
+`bun run demo` uses simulated events and runs without hardware. For live checks on macOS, plug in a data cable or pair via Bluetooth:
 
 ```sh
-bun run list
-bun run probe
-bun run monitor
+bun run list              # Show transports and Input Monitoring permission state
+bun run probe             # Print status after a device reply (append `usb` or `ble`; USB has priority)
+bun run monitor           # Print status every 5s plus button, dial, and joystick events (Ctrl+C to exit)
 ```
 
-- `list` shows transports and the Input Monitoring permission state.
-- `probe` prints a status record after a matching device reply. Append `usb` or `ble` to choose a transport. USB has priority by default.
-- `monitor` prints status every five seconds plus supported button, dial and joystick events. Press Control-C to exit. If the device disconnects, rerun the command. The displayed layer index comes directly from firmware. It is a sample, so avoid using it for action routing.
+If access is denied, allow the app or your terminal under **System Settings &rarr; Privacy &amp; Security &rarr; Input Monitoring**, then restart it. The CLI opens only matching devices in shared mode, sends only `device.status`, and never runs actions or modifies your keymap. Note that the layer number printed by `monitor` is a firmware sample and should not be used directly for action routing.
 
-If access is denied, check System Settings → Privacy & Security → Input Monitoring for the app or your trusted terminal, then restart it. The CLI opens only a matching pad in shared mode. Its only device request is `device.status`. It never runs Smart Actions or writes your keymap.
+---
 
-## Development
+## Project layout & hardware notes
 
-- `packages/protocol` handles report encoding, bounded decoding, reply matching and filtering.
-- `packages/device-codex-micro` isolates macOS IOKit calls via Koffi. Desktop sessions wait for a fresh status reply after input and drop ambiguous batches across layer changes. The device does not include a reliable layer ID with each event.
-- `packages/core` validates versioned profiles with Zod and handles selection state, button edges and joystick thresholds.
-- `apps/desktop` separates the sandboxed React editor, main-process actions and a dedicated device process. The renderer cannot send raw hardware commands.
-- `apps/cli` uses the same session code for real hardware and synthetic input.
+| Package | Responsibility |
+| --- | --- |
+| `packages/protocol` | Report encoding, bounded decoding, reply matching, and event filtering |
+| `packages/device-codex-micro` | macOS IOKit USB/Bluetooth access via Koffi; waits for fresh status after input and drops ambiguous layer-change batches |
+| `packages/core` | Versioned Zod profile validation, selection state, button edges, and joystick thresholds |
+| `apps/desktop` | Sandboxed React editor, main-process action runner, and isolated device utility process (the renderer cannot send raw hardware commands) |
+| `apps/cli` | Shared session code for real hardware (`list`, `probe`, `monitor`) and simulated `demo` input |
 
-Verified CLI status round trips over Bluetooth LE and USB on Apple silicon with firmware 0.6.3-rc.12 and 0.7.0. Firmware 0.7.0 uses a dedicated USB control interface and a combined Bluetooth interface. For Bluetooth, click **Set up Input Monitoring**, allow **MicroDeck** under System Settings → Privacy & Security → Input Monitoring, then quit and reopen it. If needed, use the + button to select the exact app you launched. A terminal's permission does not automatically cover a normal launch. No patched Input app or custom firmware is required. Tests use synthetic device events and a local HTTP server; they do not prove physical actuator behavior.
+Verified CLI status round trips over Bluetooth LE and USB on Apple silicon with firmware `0.6.3-rc.12` and `0.7.0`. Firmware `0.7.0` uses a dedicated USB control interface and a combined Bluetooth interface. For Bluetooth in the desktop app, click **Set up Input Monitoring**, allow **MicroDeck** under **System Settings &rarr; Privacy &amp; Security &rarr; Input Monitoring**, then quit and reopen it (use `+` to pick the exact app bundle if needed; terminal permissions do not carry over to a normal launch). Automated tests run against synthetic device events and a local HTTP server and do not verify physical actuators.
 
-## Credits
+---
 
-Thanks to Eli Benveniste for [FreeMicro's protocol notes](https://github.com/eliBenven/freemicro/blob/main/docs/PROTOCOL.md) and macOS reference implementation. The TypeScript implementation uses [Koffi](https://koffi.dev/) to call Apple's frameworks. MicroDeck is independent of Work Louder and OpenAI. MIT licensed.
+## Credits & License
+
+Thanks to Eli Benveniste for [FreeMicro's protocol notes](https://github.com/eliBenven/freemicro/blob/main/docs/PROTOCOL.md) and macOS reference implementation. Hardware calls use [Koffi](https://koffi.dev/) to talk to Apple frameworks. MicroDeck is independent of Work Louder and OpenAI.
+
+Released under the [MIT License](LICENSE).
