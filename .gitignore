@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+coverage/
+*.log
+.DS_Store
+.env*
+!.env.example
+*.local.*
+/config/
+/recordings/
+secrets.json

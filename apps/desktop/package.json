@@ -1,0 +1,12 @@
+{
+  "name": "@microdeck/desktop",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@microdeck/device-codex-micro": "workspace:*",
+    "@microdeck/core": "workspace:*",
+    "lucide-react": "^0.577.0",
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

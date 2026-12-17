@@ -1,0 +1,38 @@
+{
+  "name": "microdeck",
+  "version": "0.3.0-dev",
+  "description": "A local, visual automation editor for Codex Micro",
+  "main": "dist/main.cjs",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "bun@1.4.5",
+  "engines": { "node": ">=24" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "smoke": "node apps/desktop/smoke.ts --packaged",
+    "build": "node apps/desktop/build.ts",
+    "desktop": "bun run build && electron .",
+    "package:mac": "bun run build && electron-builder --mac dir --config electron-builder.json && bun run install:mac",
+    "install:mac": "node apps/desktop/install-mac.ts",
+    "list": "node apps/cli/index.ts list",
+    "probe": "node apps/cli/index.ts probe",
+    "monitor": "node apps/cli/index.ts monitor",
+    "demo": "node apps/cli/index.ts demo",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "bun run typecheck && bun run test"
+  },
+  "trustedDependencies": ["electron"],
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "40.10.2",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.27.0",
+    "playwright-core": "^1.57.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.0",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "appId": "org.microdeck.desktop",
+  "productName": "MicroDeck",
+  "directories": { "output": "release" },
+  "electronDist": "node_modules/electron/dist",
+  "npmRebuild": false,
+  "asar": false,
+  "files": [
+    "dist/*.cjs",
+    "dist/index.html",
+    "dist/editor.js",
+    "dist/editor.css",
+    "package.json"
+  ],
+  "extraFiles": [
+    { "from": "dist/node_modules", "to": "Resources/app/dist/node_modules" }
+  ],
+  "mac": {
+    "category": "public.app-category.utilities",
+    "identity": "-",
+    "extendInfo": {
+      "NSLocalNetworkUsageDescription": "Send your configured commands to shutters and screens on your local network."
+    }
+  }
+}

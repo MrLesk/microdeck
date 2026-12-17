@@ -1,0 +1,9 @@
+{
+  "name": "@microdeck/cli",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@microdeck/device-codex-micro": "workspace:*",
+    "@microdeck/protocol": "workspace:*"
+  }
+}
